@@ -1,0 +1,26 @@
+name: Instagram Harf Harf
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 9,15 * * *'
+    - cron: '7,41 10,16 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: instagram-hh
+  cancel-in-progress: false
+jobs:
+  reel:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify or publish scheduled Reel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_PUBLISH: ${{ secrets.IG_PUBLISH }}
+        run: python3 -u instagram.py
+
