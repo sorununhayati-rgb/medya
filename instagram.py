@@ -13,7 +13,7 @@ import urllib.request
 TZ = dt.timezone(dt.timedelta(hours=3))
 QUEUE = "ig-hh65-81"
 PUBLIC = "gecici"
-NUMBERS = (*range(65, 105), 106)
+NUMBERS = (*range(65, 107),)
 REPO = "sorununhayati-rgb/medya"
 
 
