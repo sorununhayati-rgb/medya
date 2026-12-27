@@ -17,7 +17,7 @@ REPO = "sorununhayati-rgb/medya"
 
 
 def slot(now):
-    for n in range(65, 97):
+    for n in range(65, 102):
         day = dt.date(2026, 12, 26) + dt.timedelta(days=(n-64)//2)
         at = dt.datetime.combine(day, dt.time(19 if n%2 else 13), TZ)
         if -2100 <= (now-at).total_seconds() <= 7200:
@@ -64,11 +64,11 @@ def main():
         raise RuntimeError("Unexpected account")
     files = assets(QUEUE)
     if check:
-        for k in range(65,97):
+        for k in range(65,102):
             video(files,k)
         graph(user+"/media",fields="caption",limit="1")["data"]
         assets(PUBLIC)
-        print("Account, read access and 32 video/caption pairs verified. No post.")
+        print("Account, read access and 37 video/caption pairs verified. No post.")
         return
     n,at = target
     name = video(files,n)
